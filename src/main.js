@@ -82,37 +82,40 @@ import {
     fewTasksBanner,
     quoteText,
     motivationalQuotes,
-    currentFilter,
+    // A getter, so delayed renders use the filter selected right now
+    get currentFilter() {
+      return currentFilter;
+    },
     getTasksFn: getTasks,
 
-    toggleComplete: (index) =>
+    toggleComplete: (id) =>
       toggleComplete({
-        index,
+        id,
         taskList,
         toast,
         renderContext: getRenderConfig(),
       }),
 
-    togglePin: (index) =>
+    togglePin: (id) =>
       togglePin({
-        index,
+        id,
         taskList,
         toast,
         renderContext: getRenderConfig(),
       }),
 
-    editTask: (index, oldText) =>
+    editTask: (id, oldText) =>
       editTask({
-        index,
+        id,
         oldText,
         taskList,
         toast,
         renderContext: getRenderConfig(),
       }),
 
-    deleteTask: (index) =>
+    deleteTask: (id) =>
       deleteTask({
-        index,
+        id,
         taskList,
         toast,
         renderContext: getRenderConfig(),
@@ -147,40 +150,51 @@ import {
     closeBannerBtn,
   });
 
+  // =================== FILTER ===================
+  function setFilter(filter) {
+    currentFilter = filter;
+
+    document.querySelectorAll(".task-filters button").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filter === filter);
+    });
+
+    renderTasks(getRenderConfig());
+
+    updateEmptyStateUI(currentFilter, getTasks);
+  }
+
+  function submitTask() {
+    if (!taskInput.value.trim()) return;
+
+    // A new task is not completed or pinned, so these filters would hide it
+    if (currentFilter === "completed" || currentFilter === "pinned") {
+      setFilter("all");
+    }
+
+    addTask(getHandlerContext());
+  }
+
   // =================== INPUT HANDLERS ===================
   taskInput.addEventListener("input", () => {
     addBtn.disabled = taskInput.value.trim() === "";
   });
 
   taskInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && taskInput.value.trim()) {
-      addTask(getHandlerContext());
-    }
+    if (e.key === "Enter") submitTask();
   });
 
-  addBtn.addEventListener("click", () => {
-    addTask(getHandlerContext());
-  });
+  addBtn.addEventListener("click", submitTask);
 
   clearAllBtn.addEventListener("click", () => {
-    clearAllTasks(getHandlerContext());
+    clearAllTasks({
+      ...getHandlerContext(),
+      onCleared: () => setFilter("all"),
+    });
   });
 
   // =================== FILTER HANDLERS ===================
   document.querySelectorAll(".task-filters button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentFilter = btn.dataset.filter;
-
-      document
-        .querySelectorAll(".task-filters button")
-        .forEach((b) => b.classList.remove("active"));
-
-      btn.classList.add("active");
-
-      renderTasks(getRenderConfig());
-
-      updateEmptyStateUI(currentFilter, getTasks);
-    });
+    btn.addEventListener("click", () => setFilter(btn.dataset.filter));
   });
 
   // =================== SERVICE WORKER ===================

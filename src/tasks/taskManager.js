@@ -1,18 +1,20 @@
-import { getTasks, saveTasks } from "./taskStore.js";
+import { getTasks, saveTasks, createId } from "./taskStore.js";
 import { renderTasks } from "./taskUI.js";
 import { showToast } from "../ui/feedbackUI.js";
 
-export function addTask({
-  taskInput,
-  addBtn,
-  toast,
-  renderContext,
-}) {
+// Find a row by its task id, not by its position on screen
+const findRow = (taskList, id) =>
+  [...taskList.children].find((li) => li.dataset.id === id);
+
+const findText = (li) => li?.querySelector("span:not(.task-number)");
+
+export function addTask({ taskInput, addBtn, toast, renderContext }) {
   const text = taskInput.value.trim();
   if (!text) return;
 
   const tasks = getTasks();
   tasks.push({
+    id: createId(),
     text,
     completed: false,
     isPinned: false,
@@ -32,72 +34,58 @@ export function addTask({
   addBtn.disabled = true;
 }
 
-export function toggleComplete({
-  index,
-  taskList,
-  toast,
-  renderContext,
-}) {
+export function toggleComplete({ id, taskList, toast, renderContext }) {
   const tasks = getTasks();
+  const task = tasks.find((t) => t.id === id);
+  if (!task) return;
 
-  tasks[index].completed = !tasks[index].completed;
+  task.completed = !task.completed;
 
   saveTasks(tasks);
 
   renderTasks(renderContext);
 
-  const li = taskList.children[index];
+  // Replay the strike-through animation on the row that was just completed
+  const span = findText(findRow(taskList, id));
 
-  if (li) {
-    const span = li.querySelector("span:not(.task-number)");
-
-    if (span && tasks[index].completed) {
-      span.classList.add("completed");
-      setTimeout(() => span.classList.add("active"), 20);
-    } else if (span) {
-      span.classList.remove("active");
-      setTimeout(() => span.classList.remove("completed"), 350);
-    }
+  if (span && task.completed) {
+    span.classList.remove("active");
+    setTimeout(() => span.classList.add("active"), 20);
   }
 
   showToast(
     toast,
-    tasks[index].completed
+    task.completed
       ? "Task marked as completed!"
       : "Task marked as incomplete!",
-    tasks[index].completed ? "complete" : "uncheck"
+    task.completed ? "complete" : "uncheck"
   );
 }
 
-export function togglePin({
-  index,
-  taskList,
-  toast,
-  renderContext,
-}) {
-  const beforeItems = [...taskList.children];
-  const beforeRects = beforeItems.map((li) =>
-    li.getBoundingClientRect()
+export function togglePin({ id, taskList, toast, renderContext }) {
+  // Remember where each task was, so it can slide to its new place
+  const beforeRects = new Map(
+    [...taskList.children].map((li) => [
+      li.dataset.id,
+      li.getBoundingClientRect(),
+    ])
   );
 
   const tasks = getTasks();
-  tasks[index].isPinned = !tasks[index].isPinned;
+  const task = tasks.find((t) => t.id === id);
+  if (!task) return;
+
+  task.isPinned = !task.isPinned;
 
   saveTasks(tasks);
 
   renderTasks(renderContext);
 
-  const afterItems = [...taskList.children];
-  const afterRects = afterItems.map((li) =>
-    li.getBoundingClientRect()
-  );
+  [...taskList.children].forEach((li) => {
+    const before = beforeRects.get(li.dataset.id);
+    if (!before) return;
 
-  afterItems.forEach((li, i) => {
-    const before = beforeRects[i];
-    const after = afterRects[i];
-
-    if (!before || !after) return;
-
+    const after = li.getBoundingClientRect();
     const dx = before.left - after.left;
     const dy = before.top - after.top;
 
@@ -106,8 +94,7 @@ export function togglePin({
 
     requestAnimationFrame(() => {
       li.style.transform = "";
-      li.style.transition =
-        "transform 450ms cubic-bezier(.2,.8,.2,1)";
+      li.style.transition = "transform 450ms cubic-bezier(.2,.8,.2,1)";
     });
 
     li.addEventListener(
@@ -119,8 +106,7 @@ export function togglePin({
     );
   });
 
-  const li = afterItems[index];
-  const pinBtn = li?.querySelector(".pin-btn");
+  const pinBtn = findRow(taskList, id)?.querySelector(".pin-btn");
 
   if (pinBtn) {
     pinBtn.classList.add("pulse");
@@ -129,27 +115,21 @@ export function togglePin({
 
   showToast(
     toast,
-    tasks[index].isPinned ? "Task pinned!" : "Task unpinned!",
-    tasks[index].isPinned ? "pin" : "unpin"
+    task.isPinned ? "Task pinned!" : "Task unpinned!",
+    task.isPinned ? "pin" : "unpin"
   );
 }
 
-export function deleteTask({
-  index,
-  taskList,
-  toast,
-  renderContext,
-}) {
-  const li = taskList.children[index];
-
-  if (!li) return;
-
-  li.classList.add("delete-animate");
-
+export function deleteTask({ id, taskList, toast, renderContext }) {
   const tasks = getTasks();
-  tasks.splice(index, 1);
+  const remaining = tasks.filter((t) => t.id !== id);
 
-  saveTasks(tasks);
+  // Already deleted (for example, a double-click): do nothing
+  if (remaining.length === tasks.length) return;
+
+  saveTasks(remaining);
+
+  findRow(taskList, id)?.classList.add("delete-animate");
 
   setTimeout(() => {
     renderTasks(renderContext);
@@ -157,18 +137,10 @@ export function deleteTask({
   }, 600);
 }
 
-export function editTask({
-  index,
-  oldText,
-  taskList,
-  toast,
-  renderContext,
-}) {
-  const li = taskList.children[index];
+export function editTask({ id, oldText, taskList, toast, renderContext }) {
+  const span = findText(findRow(taskList, id));
 
-  if (!li) return;
-
-  const span = li.querySelector("span:not(.task-number)");
+  if (!span) return;
 
   const input = document.createElement("input");
   input.type = "text";
@@ -181,23 +153,28 @@ export function editTask({
 
   input.addEventListener("blur", () => {
     const newText = input.value.trim();
+    const tasks = getTasks();
+    const task = tasks.find((t) => t.id === id);
+
+    // Render on the next tick: blur can fire while the list is being
+    // redrawn, and drawing inside a draw duplicates rows
+    const rerender = (extra) =>
+      setTimeout(() => renderTasks({ ...renderContext, ...extra }), 0);
+
+    // The task was deleted while it was being edited
+    if (!task) return;
 
     if (!newText) {
       showToast(toast, "Task cannot be empty!", "error");
-      renderTasks(renderContext);
+      rerender();
       return;
     }
 
-    const tasks = getTasks();
-    tasks[index].text = newText;
+    task.text = newText;
 
     saveTasks(tasks);
 
-    renderTasks({
-      ...renderContext,
-      mode: "edit",
-      editIndex: index,
-    });
+    rerender({ mode: "edit", editId: id });
 
     showToast(toast, "Task updated!", "edit");
   });
@@ -210,9 +187,14 @@ export function editTask({
 export function clearAllTasks({
   taskList,
   toast,
-  renderContext,
   animDuration,
+  onCleared,
 }) {
+  if (getTasks().length === 0) return;
+
+  // Save first, so a task added during the animation is kept
+  saveTasks([]);
+
   [...taskList.children].forEach((li) => {
     const randomX = Math.random() * 200 - 100;
     const randomY = Math.random() * 200 - 100;
@@ -224,10 +206,7 @@ export function clearAllTasks({
   });
 
   setTimeout(() => {
-    localStorage.removeItem("tasks");
-
-    renderTasks(renderContext);
-
+    onCleared();
     showToast(toast, "All tasks cleared!", "clear");
   }, animDuration);
 }

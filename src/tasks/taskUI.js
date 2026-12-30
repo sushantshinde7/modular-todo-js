@@ -34,7 +34,7 @@ export function updateFilterCounts(getTasksFn) {
 
 export function renderTasks({
   mode = "",
-  editIndex = -1,
+  editId = null,
   taskList,
   clearAllBtn,
   emptyState,
@@ -58,11 +58,9 @@ export function renderTasks({
     filterBar.style.display = allTasks.length === 0 ? "none" : "flex";
   }
 
-  let filteredTasks = allTasks
-    .map((task, index) => ({
-      ...task,
-      originalIndex: index,
-    }));
+  const newestId = allTasks[allTasks.length - 1]?.id;
+
+  let filteredTasks = [...allTasks];
 
   if (currentFilter === "completed") {
     filteredTasks = filteredTasks.filter((t) => t.completed);
@@ -77,16 +75,13 @@ export function renderTasks({
   filteredTasks.forEach((task, sortedIndex) => {
     const li = document.createElement("li");
     li.className = "task-item";
-    li.dataset.originalIndex = task.originalIndex;
+    li.dataset.id = task.id;
 
-    if (
-      mode === "add" &&
-      task.originalIndex === allTasks.length - 1
-    ) {
+    if (mode === "add" && task.id === newestId) {
       li.classList.add("add-animate");
     }
 
-    if (mode === "edit" && task.originalIndex === editIndex) {
+    if (mode === "edit" && task.id === editId) {
       li.classList.add("edit-animate");
     }
 
@@ -99,7 +94,7 @@ export function renderTasks({
     checkbox.type = "checkbox";
     checkbox.checked = task.completed;
     checkbox.addEventListener("change", () =>
-      toggleComplete(task.originalIndex)
+      toggleComplete(task.id)
     );
     li.appendChild(checkbox);
 
@@ -107,11 +102,11 @@ export function renderTasks({
     span.textContent = task.text;
 
     if (task.completed) {
-      span.classList.add("completed");
+      span.classList.add("completed", "active");
     }
 
     span.addEventListener("click", () =>
-      toggleComplete(task.originalIndex)
+      toggleComplete(task.id)
     );
 
     li.appendChild(span);
@@ -131,7 +126,7 @@ export function renderTasks({
     pinBtn.setAttribute("aria-label", pinBtn.title);
 
     pinBtn.addEventListener("click", () =>
-      togglePin(task.originalIndex)
+      togglePin(task.id)
     );
 
     li.appendChild(pinBtn);
@@ -143,7 +138,7 @@ export function renderTasks({
     editBtn.setAttribute("aria-label", "Edit Task");
 
     editBtn.addEventListener("click", () =>
-      editTask(task.originalIndex, task.text)
+      editTask(task.id, task.text)
     );
 
     li.appendChild(editBtn);
@@ -155,7 +150,7 @@ export function renderTasks({
     deleteBtn.setAttribute("aria-label", "Delete Task");
 
     deleteBtn.addEventListener("click", () =>
-      deleteTask(task.originalIndex)
+      deleteTask(task.id)
     );
 
     li.appendChild(deleteBtn);
@@ -180,9 +175,9 @@ export function renderTasks({
 
   requestAnimationFrame(() => lucide.createIcons());
 
-  if (mode === "edit" && editIndex !== -1) {
+  if (mode === "edit" && editId) {
     const editedLi = [...taskList.children].find(
-      (li) => Number(li.dataset.originalIndex) === editIndex
+      (li) => li.dataset.id === editId
     );
 
     if (editedLi) {
