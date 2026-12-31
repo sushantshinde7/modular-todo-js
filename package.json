@@ -9,12 +9,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sushantshinde7/modular-todo-js.git"
+    "url": "git+https://github.com/sushantshinde7/taskforge.git"
   },
   "author": "Sushant Shinde",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/sushantshinde7/modular-todo-js/issues"
+    "url": "https://github.com/sushantshinde7/taskforge/issues"
   },
-  "homepage": "https://sushantshinde7.github.io/modular-todo-js/"
+  "homepage": "https://sushantshinde7.github.io/taskforge/"
 }

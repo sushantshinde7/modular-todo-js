@@ -2,9 +2,9 @@
 
 A to-do app to add, pin and filter tasks, saved in your browser and usable offline.
 
-> 🔗 Live Demo: [TaskForge Live](https://sushantshinde7.github.io/modular-todo-js/)
+> 🔗 Live Demo: [TaskForge Live](https://sushantshinde7.github.io/taskforge/)
 
-> 📦 Repository link: [modular-todo-js](https://github.com/sushantshinde7/modular-todo-js)
+> 📦 Repository link: [taskforge](https://github.com/sushantshinde7/taskforge)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white&style=flat)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white&style=flat)
@@ -76,8 +76,8 @@ Built with vanilla JavaScript (ES Modules), HTML and CSS. No framework and no bu
 The app uses ES modules, so it needs a local server. Opening `index.html` directly will not work.
 
 ```bash
-git clone https://github.com/sushantshinde7/modular-todo-js.git
-cd modular-todo-js
+git clone https://github.com/sushantshinde7/taskforge.git
+cd taskforge
 ```
 
 Then start a server in one of these ways:
@@ -96,7 +96,7 @@ Uses the built-in Node.js test runner, so there is nothing to install (Node 22 o
 ## 🗂️ Project Structure
 
 ```
-modular-todo-js/
+taskforge/
 ├── .github/workflows/deploy.yml
 ├── assets/              # icons, empty-state SVGs, preview images
 ├── src/
