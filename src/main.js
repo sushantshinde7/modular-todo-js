@@ -8,7 +8,6 @@ import {
 import { getTasks } from "./tasks/taskStore.js";
 
 import {
-  stopQuoteRotation,
   updateEmptyStateUI,
 } from "./ui/feedbackUI.js";
 
@@ -72,8 +71,11 @@ import {
     }, 250);
   }
 
-  setInterval(rotatePlaceholder, 3000);
-  rotatePlaceholder();
+  // No rotating text for people who prefer reduced motion
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(rotatePlaceholder, 3000);
+    rotatePlaceholder();
+  }
 
   // =================== SHARED RENDER CONFIG ===================
   const getRenderConfig = () => ({
@@ -141,7 +143,6 @@ import {
     fabColors,
     appContainer,
     updateEmptyStateUI,
-    getTasks,
     getCurrentFilter: () => currentFilter,
   });
 
@@ -157,11 +158,10 @@ import {
 
     document.querySelectorAll(".task-filters button").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.filter === filter);
+      btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
     });
 
     renderTasks(getRenderConfig());
-
-    updateEmptyStateUI(currentFilter, getTasks);
   }
 
   function submitTask() {
@@ -189,7 +189,10 @@ import {
   clearAllBtn.addEventListener("click", () => {
     clearAllTasks({
       ...getHandlerContext(),
-      onCleared: () => setFilter("all"),
+      onCleared: () => {
+        setFilter("all");
+        taskInput.focus(); // the Clear All button is now hidden
+      },
     });
   });
 
@@ -207,6 +210,4 @@ import {
   renderIcons(); // footer icons
 
   renderTasks(getRenderConfig());
-
-  window.addEventListener("beforeunload", stopQuoteRotation);
 })();

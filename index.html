@@ -3,19 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="🧩 Modular To-Do App — a clean, responsive, and theme-rich task manager built with modular JavaScript, HTML, and CSS."
-    />
-    <title>Modular To-Do App</title>
+    <meta name="description" content="A to-do app to add, pin and filter tasks, saved in your browser and usable offline." />
+    <title>TaskForge</title>
 
     <!-- 🧠 SEO & Social Meta -->
-    <meta property="og:title" content="🧩 Modular To-Do App" />
+    <meta property="og:title" content="TaskForge" />
+    <meta property="og:description" content="A to-do app to add, pin and filter tasks, saved in your browser and usable offline." />
     <meta
-      property="og:description"
-      content="A clean, responsive, and theme-rich To-Do List web app built with modular JavaScript."
+      property="og:image"
+      content="https://sushantshinde7.github.io/modular-todo-js/assets/preview.png"
     />
-    <meta property="og:image" content="./assets/preview.png" />
     <meta
       property="og:url"
       content="https://sushantshinde7.github.io/modular-todo-js/"
@@ -29,6 +26,7 @@
     <!-- 🎨 Styles & Fonts -->
     <link rel="stylesheet" href="./styles/styles.css" />
     <link rel="icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
@@ -37,9 +35,12 @@
   </head>
 
   <body>
-    <main class="app-container" aria-label="To-Do Application">
+    <main class="app-container" aria-label="TaskForge">
       <header class="app-header" role="banner">
-        <h1>To-Do List</h1>
+        <div class="app-brand">
+          <h1>TaskForge</h1>
+          <p class="app-tagline">Add, pin and track tasks, even offline.</p>
+        </div>
 
         <div class="header-actions">
           <!-- Color Theme Button + FAB -->
@@ -197,10 +198,6 @@
             alt="No tasks"
             loading="lazy"
           />
-          <p id="emptyStateText">
-            <strong>Clean slate!</strong>
-            Start by adding your <span class="keyword">first task</span>.
-          </p>
         </div>
         <!-- Task list -->
         <ul id="taskList" role="list" aria-label="List of tasks"></ul>

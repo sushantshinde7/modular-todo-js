@@ -294,8 +294,9 @@ body.dark-mode h1 {
 }
 
 /* Center title even when flex is split */
+.app-brand { flex: 1; min-width: 0; }
+
 .app-header h1 {
-  flex: 1;
   text-align: left;
   /* move title + subtitle left */
   margin: 0;
@@ -303,21 +304,15 @@ body.dark-mode h1 {
   line-height: 1.1;
 }
 
-/* Subtext below title */
-.app-header h1::after {
-  content: "Focus. Prioritize. Finish.";
-  display: block;
-  font-size: 0.68rem;
-  margin-top: 1px;
-  color: #888;
-  font-family: 'Inter', sans-serif;
-  text-align: left;
-  opacity: 0.8;
+/* Description below title */
+.app-tagline {
+  font-size: 0.7rem;
+  color: #3d3d3d;
   margin-left: 4px;
 }
 
-body.dark-mode .app-header h1::after {
-  color: #bbb;
+body.dark-mode .app-tagline {
+  color: #fff;
 }
 
 
@@ -875,13 +870,6 @@ body.dark-mode .task-filters button.active .task-count {
 
 /* ---------- Task List ---------- */
 ul#taskList {
-  display: grid;
-
-  grid-template-columns: repeat(2, 1fr);
-  /* grid-template-columns: repeat(2, 1fr);*/
-
-  gap: 12px;
-
   list-style: none;
 
   margin: 0;
@@ -889,39 +877,6 @@ ul#taskList {
 
   width: 100%;
 }
-/* ---------- Future Desktop Grid ---------- */
-@media (min-width: 900px) {
-  ul#taskList.two-column-layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-/*taskList.classList.add("two-column-layout");*/
-
-
-/* Scrollbar Styling */
-ul#taskList::-webkit-scrollbar {
-  width: 5px;
-}
-
-ul#taskList::-webkit-scrollbar-thumb {
-  background-color: var(--color-sun);
-  border-radius: var(--radius-md);
-  transition: background-color 0.3s ease;
-}
-
-ul#taskList::-webkit-scrollbar-thumb:hover {
-  background-color: #ffa726;
-}
-
-body.dark-mode ul#taskList::-webkit-scrollbar-thumb {
-  background-color: var(--color-moon);
-}
-
-body.dark-mode ul#taskList::-webkit-scrollbar-thumb:hover {
-  background-color: #00bcd4;
-}
-
 /* ---------- Task Items ---------- */
 #taskList li {
   background-color: var(--color-task-bg);
@@ -1181,20 +1136,6 @@ body.dark-mode #clearAllBtn:hover {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Disintegrate (Delete) */
-@keyframes disintegrate {
-  0% { opacity: 1; transform: translateY(0) rotate(0deg); filter: blur(0px); }
-  50% { transform: translateY(-10px) rotate(10deg); opacity: 0.5; }
-  100% { transform: translateY(40px) rotate(-20deg); opacity: 0; filter: blur(4px); }
-}
-
-/* Add Pop */
-@keyframes addPop {
-  0% { opacity: 0; transform: translateY(20px) scale(0.9); }
-  60% { transform: translateY(-5px) scale(1.05); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 /* Edit Flip */
 @keyframes flipEdit {
   0% { transform: rotateY(0deg); }
@@ -1404,16 +1345,6 @@ body.dark-mode .app-footer a svg { color: #aaa; }
   margin-bottom: 0.5rem;
   animation: float 4s ease-in-out infinite;
 }
-.empty-state p {
-  font-size: 1rem;
-  font-style: italic;
-  color: #666;
-  opacity: 0.9;
-}
-.empty-state .keyword {
-  color: #4CAF50;
-  font-weight: 500;
-}
 #quoteText { transition: opacity 0.5s ease; opacity: 1; }
 
 /* ================
@@ -1545,15 +1476,10 @@ body.dark-mode .app-footer a svg { color: #aaa; }
 .color-fab { visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
 .color-theme-wrapper.active .color-fab { visibility: visible; }
 
-.app-header h1::after { color: #3d3d3d; opacity: 1; }
-body.dark-mode .app-header h1::after,
 body.dark-mode .app-footer,
 body.dark-mode .app-footer a svg,
-body.dark-mode .few-tasks-banner,
-body.dark-mode .empty-state p { color: #fff; }
-.app-footer, .few-tasks-banner, .empty-state p { color: #3d3d3d; }
-.empty-state .keyword { color: #1b5e20; }
-body.dark-mode .empty-state .keyword { color: #fff; font-weight: 700; }
+body.dark-mode .few-tasks-banner { color: #fff; }
+.app-footer, .few-tasks-banner { color: #3d3d3d; }
 #taskList button.pin-btn.pinned { color: #a94700; }
 body.dark-mode #taskList button.pin-btn.pinned { color: #ffa040; }
 body.dark-mode .toast.toast-uncheck { color: #000; }

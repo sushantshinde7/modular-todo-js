@@ -175,6 +175,12 @@ export function editTask({ id, oldText, taskList, toast, renderContext }) {
       return;
     }
 
+    // Nothing changed (or cancelled with Escape): no save, no message
+    if (newText === task.text) {
+      rerender();
+      return;
+    }
+
     saveTasks(updateText(tasks, id, newText));
 
     rerender({ mode: "edit", editId: id });
@@ -183,10 +189,12 @@ export function editTask({ id, oldText, taskList, toast, renderContext }) {
   });
 
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      fromKeyboard = true;
-      input.blur();
-    }
+    if (e.key !== "Enter" && e.key !== "Escape") return;
+
+    if (e.key === "Escape") input.value = oldText;
+
+    fromKeyboard = true;
+    input.blur();
   });
 }
 

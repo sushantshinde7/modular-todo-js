@@ -7,14 +7,13 @@ export function initThemeManager({
   fabColors,
   appContainer,
   updateEmptyStateUI,
-  getTasks,
   getCurrentFilter,
 }) {
   let selectedLightColor =
     readItem("selectedLightColor") || "#f8c8dc";
 
   let selectedDarkColor =
-    readItem("selectedDarkColor") || "#9f5976";
+    readItem("selectedDarkColor") || "#2e2a4a";
 
   const applySavedTheme = () => {
     if (readItem("theme") === "dark") {
@@ -63,7 +62,7 @@ export function initThemeManager({
     writeItem("theme", isDark ? "dark" : "light");
 
     updateFabColorsForMode();
-    updateEmptyStateUI(getCurrentFilter(), getTasks);
+    updateEmptyStateUI(getCurrentFilter());
   });
 
   const setPaletteOpen = (open) => {

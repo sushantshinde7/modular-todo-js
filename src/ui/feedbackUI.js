@@ -51,66 +51,25 @@ export const stopQuoteRotation = () => {
   quoteInterval = null;
 };
 
-export function updateEmptyStateUI(currentFilter, getTasksFn) {
-  const imgEl = document.getElementById("emptyStateImg");
-  const textEl = document.getElementById("emptyStateText");
+// Image name and description for each tab's empty view
+const EMPTY_STATES = {
+  all: ["no-task", "No tasks yet"],
+  completed: ["no-completed", "No completed tasks"],
+  pending: ["no-pending", "No pending tasks"],
+  pinned: ["no-pinned", "No pinned tasks"],
+};
 
-  if (!imgEl || !textEl) return;
+export function updateEmptyStateUI(currentFilter) {
+  const image = document.getElementById("emptyStateImg");
+  if (!image) return;
 
-  const isDark =
-    document.body.classList.contains("dark-mode");
+  const [name, description] = EMPTY_STATES[currentFilter];
+  const theme = document.body.classList.contains("dark-mode")
+    ? "dark"
+    : "light";
 
-  let img = "assets/no-tasks.svg";
-  let showText = true;
-
-  const textHTML = `
-    <strong>Clean slate!</strong>
-    Start by adding your
-    <span class="keyword">first task</span>.
-  `;
-
-  if (currentFilter === "completed") {
-    img = isDark
-      ? "assets/no-completed-dark.svg"
-      : "assets/no-completed-light.svg";
-
-    showText = false;
-  } else if (currentFilter === "pinned") {
-    img = isDark
-      ? "assets/no-pinned-dark.svg"
-      : "assets/no-pinned-light.svg";
-
-    showText = false;
-  } else if (
-    currentFilter === "all" &&
-    getTasksFn().length === 0
-  ) {
-    img = isDark
-      ? "assets/no-task-dark.svg"
-      : "assets/no-task-light.svg";
-
-    showText = false;
-  } else if (currentFilter === "pending") {
-    const pendingTasks = getTasksFn().filter(
-      (t) => !t.completed
-    );
-
-    if (pendingTasks.length === 0) {
-      img = isDark
-        ? "assets/no-pending-dark.svg"
-        : "assets/no-pending-light.svg";
-
-      showText = false;
-    }
-  }
-
-  imgEl.src = img;
-
-  textEl.style.display = showText ? "block" : "none";
-
-  if (showText) {
-    textEl.innerHTML = textHTML;
-  }
+  image.src = `assets/${name}-${theme}.svg`;
+  image.alt = description;
 }
 
 export function updateVisualStates({
@@ -133,7 +92,7 @@ export function updateVisualStates({
     taskList.style.display = "none";
     clearAllBtn.style.display = "none";
 
-    updateEmptyStateUI(currentFilter, getTasksFn);
+    updateEmptyStateUI(currentFilter);
 
     stopQuoteRotationFn();
     return;

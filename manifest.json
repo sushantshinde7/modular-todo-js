@@ -1,12 +1,12 @@
 {
-  "name": "Modular Todo App",
-  "short_name": "TodoApp",
+  "name": "TaskForge",
+  "short_name": "TaskForge",
+  "description": "A to-do app to add, pin and filter tasks, saved in your browser and usable offline.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ff8a00",
-  "orientation": "portrait-primary",
   "launch_handler": {
     "client_mode": "navigate-new"
   },
