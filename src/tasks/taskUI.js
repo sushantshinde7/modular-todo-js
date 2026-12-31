@@ -4,6 +4,7 @@ import {
   stopQuoteRotation,
 } from "../ui/feedbackUI.js";
 import { filterTasks, countTasks } from "./taskLogic.js";
+import { renderIcons } from "../ui/icons.js";
 
 export function updateFilterCounts(getTasksFn) {
   const counts = countTasks(getTasksFn());
@@ -155,7 +156,7 @@ export function renderTasks({
 
   updateFilterCounts(getTasksFn);
 
-  requestAnimationFrame(() => lucide.createIcons());
+  renderIcons(taskList);
 
   if (mode === "edit" && editId) {
     const editedLi = [...taskList.children].find(

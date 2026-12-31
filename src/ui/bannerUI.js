@@ -37,7 +37,9 @@ export function initOfflineBanner({
 export function showUpdateAvailableBanner() {
   if (document.querySelector(".update-banner")) return;
 
-  const banner = document.createElement("div");
+  // A button, so it also works with the keyboard
+  const banner = document.createElement("button");
+  banner.type = "button";
 
   banner.className = "update-banner";
   banner.textContent =

@@ -13,6 +13,7 @@ import {
 } from "./ui/feedbackUI.js";
 
 import { renderTasks } from "./tasks/taskUI.js";
+import { renderIcons } from "./ui/icons.js";
 
 import {
   addTask,
@@ -200,14 +201,10 @@ import {
   // =================== SERVICE WORKER ===================
   registerServiceWorker(showUpdateAvailableBanner);
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.ready.then((reg) => {
-      reg.active?.postMessage("skipWaiting");
-    });
-  }
-
   // =================== INITIAL RENDER ===================
   addBtn.disabled = true;
+
+  renderIcons(); // footer icons
 
   renderTasks(getRenderConfig());
 

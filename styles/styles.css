@@ -127,6 +127,8 @@
   cursor: pointer;
   z-index: 9999;
   animation: fadeUp 0.3s ease;
+  border: none;
+  font: inherit;
 }
 
 

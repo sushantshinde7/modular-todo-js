@@ -1,4 +1,4 @@
-const CACHE_NAME = "todo-app-v10";
+const CACHE_NAME = "todo-app-v11";
 
 const APP_SHELL = [
   "./",
@@ -22,6 +22,7 @@ const APP_SHELL = [
   "./src/ui/themeManager.js",
   "./src/ui/feedbackUI.js",
   "./src/ui/bannerUI.js",
+  "./src/ui/icons.js",
 
   "./sw-register.js",
 
@@ -37,9 +38,6 @@ const APP_SHELL = [
 
 "./assets/no-pending-dark.svg",
 "./assets/no-pending-light.svg",
-
-  // Media
-  "./assets/Todo-app-Demo.gif",
 
   // Icons
   "./assets/icons/icon-192.png",
@@ -60,7 +58,8 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          // Only this app's old caches: github.io sites share one origin
+          .filter((key) => key.startsWith("todo-app-") && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )
@@ -69,28 +68,35 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
+// Network first, falling back to the cache when offline
+async function networkFirst(request) {
+  try {
+    const response = await fetch(request);
 
-  if (request.method !== "GET") return;
+    // Never replace a good cached file with an error page.
+    // "opaque" covers the cross-origin Google Fonts stylesheet.
+    if (response.ok || response.type === "opaque") {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+    }
 
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        const clone = response.clone();
+    return response;
+  } catch {
+    const cached = await caches.match(request);
+    if (cached) return cached;
 
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(request, clone);
-        });
+    // Any page address (such as ./?source=pwa) can use the cached page
+    if (request.mode === "navigate") {
+      const page = await caches.match("./index.html");
+      if (page) return page;
+    }
 
-        return response;
-      })
-      .catch(() => caches.match(request))
-  );
-});
-
-self.addEventListener("message", (event) => {
-  if (event.data === "skipWaiting") {
-    self.skipWaiting();
+    return Response.error();
   }
+}
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+
+  event.respondWith(networkFirst(event.request));
 });
