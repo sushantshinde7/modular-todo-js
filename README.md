@@ -1,26 +1,22 @@
-# 📝 Modular To-Do Application
+# 📝 TaskForge
 
-> 🔗 Live Demo: [Modular Todo App Live](https://sushantshinde7.github.io/modular-todo-js/)
+A to-do app to add, pin and filter tasks, saved in your browser and usable offline.
+
+> 🔗 Live Demo: [TaskForge Live](https://sushantshinde7.github.io/modular-todo-js/)
 
 > 📦 Repository link: [modular-todo-js](https://github.com/sushantshinde7/modular-todo-js)
- 
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white&style=flat)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white&style=flat)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen&style=flat)
 ![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8?logo=pwa&logoColor=white&style=flat)
-![License](https://img.shields.io/badge/License-MIT-blue&style=flat)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat)
 
+Built with vanilla JavaScript (ES Modules), HTML and CSS. No framework and no build step.
 
-> “Now a full PWA — fast, installable, offline-ready, and built with clean modular JavaScript.”
+## 🎥 Preview
 
-A sleek, responsive, and customizable To-Do application built using modular JavaScript (ES Modules), HTML, and CSS.
-
-
-## 🎥 Preview 
-
-![To‑Do App Demo](./assets/Todo-app-Demo.gif)
-
+![TaskForge Demo](./assets/Todo-app-Demo.gif)
 
 ## 📌 Features
 
@@ -30,120 +26,108 @@ A sleek, responsive, and customizable To-Do application built using modular Java
 |--------|-------------|
 | ✅ Add, edit, delete, pin | Full task control with smooth interactions |
 | 📌 Smart Pin Sorting | Pinned tasks stay on top while preserving order |
-| 🔍 Task Filters | View All, Pending, Completed, or Pinned tasks |
-| 🔢 Auto Numbering | Tasks re-number automatically on pin/unpin |
+| 🔍 Task Filters | View All, Completed, Pending, or Pinned tasks |
+| 🔢 Auto Numbering | Tasks are numbered in the order shown |
 | 📊 Live Task Counts | Real-time counts across all filters |
-| ✏️ Inline Editing | Edit tasks in place with Enter or blur-to-save |
-| ⌨️ Keyboard-First Input | Enter-to-add with auto-focus and keyboard flow |
+| ✏️ Inline Editing | Enter or click away to save, Escape to cancel |
+| ⌨️ Keyboard-First Input | Input is focused on load and Enter adds a task |
 | 💾 LocalStorage | Tasks and preferences persist locally |
-| 📱 PWA Support | Installable app with offline mode and smart caching |
+| 📱 PWA Support | Installable, and works offline after the first visit |
 | ⚡ Offline Alert | Dismissible offline banner on network loss |
-| 🔄 App Update Banner | Notifies users when a new version is available |
-
+| 🔄 App Update Banner | Prompts a refresh when a new service worker is installed |
 
 ### UX, Interactions & Visual Feedback
 
 | Feature | Description |
 |--------|-------------|
-| 🔄 Task Animations | Smooth add, edit, pin/unpin, and clear-all |
-| 🧠 Smooth Reordering | FLIP-based animations for natural motion |
-| ✨ Enhanced Micro-Animations | Polished transitions across CRUD actions |
-| 🎯 Completion Feedback | Gradient strike-through on task completion |
+| 🔄 Task Animations | Add, edit, delete, and clear-all |
+| 🧠 Smooth Reordering | FLIP-based sliding on pin and unpin |
+| ✨ Micro-Animations | Pin pulse and edit-saved highlight |
+| 🎯 Completion Feedback | Gradient strike-through on completed tasks |
 | 🔔 Toast Notifications | Instant feedback on user actions |
 | 🧼 Empty State | Illustrated view when no tasks exist |
-| 🧭 Contextual Empty States | Filter-aware empty views |
-| 🖼️ Improved Empty States | Light/Dark SVGs for no-task and no-pending |
-| 🧠 Motivational Quotes | Rotates quotes when task count is low |
+| 🧭 Contextual Empty States | A different view for each filter |
+| 🖼️ Themed Illustrations | Light and dark SVGs for every empty view |
+| 🧠 Motivational Quotes | Shown when three or fewer tasks are visible |
 | 🎭 Quote Transitions | Smooth fade between quotes |
-| 💬 Smart Input Hints | Dynamic placeholders guide user intent |
-
+| 💬 Input Hints | Rotating placeholder suggestions |
 
 ### Theming, Accessibility & Architecture
 
 | Feature | Description |
 |--------|-------------|
 | 🌗 Theme Switcher | Light/Dark mode with saved preference |
-| 🎨 Color Themes (FAB) | Accent color selection per theme |
+| 🎨 Color Themes (FAB) | Background color selection per theme |
 | 🌈 Color Persistence | Remembers colors per theme |
-| 💡 Dark Mode Colors | Contrast-optimized dark palette |
+| 💡 Dark Mode Colors | Separate darker palette |
 | ✨ FAB Highlight | Active color indicator with animation |
-| 🎨 Dynamic Color Tooltip | Live accent preview |
-| 🖱️ Themed Scrollbar | Scrollbar adapts to selected color |
-| 📱 Responsive | Works seamlessly across devices |
-| ♿ Accessibility | Keyboard navigation and ARIA labels |
-| 🎨 Lucide Icons | Lightweight, consistent icon system |
-| 🧩 Modular JS Logic | Clean, scalable architecture |
+| 🎨 Color Tooltip | Shows the color name on hover |
+| 🛟 Safe Storage | Handles corrupted, full, or blocked LocalStorage |
+| 📱 Responsive | Long text wraps, down to 320px wide |
+| ♿ Accessibility | Keyboard support, labelled controls, reduced motion |
+| 🎨 Lucide Icons | Bundled as inline SVG, no CDN needed |
+| 🧩 Modular JS Logic | Task logic kept as pure, testable functions |
 | 🧩 UI State Handling | Centralized logic for UI conditions |
-| ♻️ Smart SW Update Flow | Detects service worker updates and prompts refresh |
-| 🧱 Separated Concern Modules | Logic split into task, UI, config, and state layers |
+| ♻️ Network-First Caching | Fresh files when online, cached files when offline |
+| 🧱 Separated Concern Modules | Logic split into task, UI, config, and utility layers |
 
+## 🚀 Getting Started
 
+The app uses ES modules, so it needs a local server. Opening `index.html` directly will not work.
 
-🚀 Getting Started
-- Clone the repository  
-- git clone https://github.com/sushantshinde7/modular-todo-js.git
+```bash
+git clone https://github.com/sushantshinde7/modular-todo-js.git
+cd modular-todo-js
+```
 
+Then start a server in one of these ways:
 
-📂 Open in your browser
-- Option 1: Just open index.html in your browser.  
-- Option 2: Use the Live Server extension in VS Code for auto-refresh while editing. 
+- **VS Code:** install the Live Server extension, right-click `index.html`, and choose **Open with Live Server**.
+- **Python:** run `python -m http.server 8000`, then open `http://localhost:8000`.
 
- 
-🗂️ Project Structure
+## 🧪 Running Tests
+
+```bash
+npm test
+```
+
+Uses the built-in Node.js test runner, so there is nothing to install (Node 22 or later recommended). The tests cover the core task logic. GitHub Actions runs them before deploying.
+
+## 🗂️ Project Structure
+
 ```
 modular-todo-js/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
-├── assets/
-│   ├── icons/
-│   │   ├── icon-192.png
-│   │   ├── icon-512.png
-│   │   └── maskable-icon-512.png
-│   │
-│   ├── no-completed-dark.svg
-│   ├── no-completed-light.svg
-│   ├── no-pending-dark.svg
-│   ├── no-pending-light.svg
-│   ├── no-pinned-dark.svg
-│   ├── no-pinned-light.svg
-│   ├── no-task-dark.svg
-│   ├── no-task-light.svg
-│   │
-│   └── Todo-app-Demo.gif
-│
+├── .github/workflows/deploy.yml
+├── assets/              # icons, empty-state SVGs, preview images
 ├── src/
 │   ├── main.js
-│   │
 │   ├── config/
 │   │   └── constants.js
-│   │
 │   ├── tasks/
-│   │   ├── taskStore.js
-│   │   ├── taskManager.js
-│   │   └── taskUI.js
-│   │
-│   └── ui/
-│       ├── themeManager.js
-│       ├── feedbackUI.js
-│       └── bannerUI.js
-│
-├── styles/
-│   └── styles.css
-│
+│   │   ├── taskLogic.js     # pure task functions
+│   │   ├── taskStore.js     # loading and saving
+│   │   ├── taskManager.js   # user actions
+│   │   └── taskUI.js        # rendering
+│   ├── ui/
+│   │   ├── bannerUI.js
+│   │   ├── feedbackUI.js
+│   │   ├── icons.js
+│   │   └── themeManager.js
+│   └── utils/
+│       └── storage.js
+├── styles/styles.css
+├── tests/taskLogic.test.js
 ├── index.html
 ├── favicon.ico
 ├── manifest.json
+├── package.json
 ├── service-worker.js
 ├── sw-register.js
+├── LICENSE
 └── README.md
-
 ```
-> Project follows a separation-of-concerns architecture by isolating task logic, UI rendering, feedback systems, theme management, and configuration into dedicated ES module layers.
 
-
-🛠 Tech Stack
+## 🛠 Tech Stack
 
 ![HTML5](https://img.shields.io/badge/-HTML5-E34F26?logo=html5&logoColor=white&style=flat)
 ![CSS3](https://img.shields.io/badge/-CSS3-1572B6?logo=css3&logoColor=white&style=flat)
@@ -151,33 +135,17 @@ modular-todo-js/
 ![ES6 Modules](https://img.shields.io/badge/-ES6%20Modules-323330?logo=javascript&logoColor=yellow&style=flat)
 ![LocalStorage](https://img.shields.io/badge/-LocalStorage-FFA500?style=flat)
 ![Lucide Icons](https://img.shields.io/badge/-Lucide%20Icons-7E5BEF?style=flat)
-> Developed using HTML5 for structure, CSS3 for styling and responsiveness, and modular JavaScript (ES6 Modules) for separated, maintainable application architecture. Tasks persist via LocalStorage, with a modern UI enhanced by Lucide Icons.
-
-## 🆕 What's New
-- Refactored monolithic logic into modular ES6 architecture  
-- Full PWA support with installability, offline caching, and update banner  
-- Brand-new task filtering (All / Pending / Completed / Pinned)  
-- New empty-state illustrations for light & dark themes  
-- Dynamic theme-color tooltip with live preview  
-- Improved animations for CRUD actions and pin/unpin  
-- Theme-adaptive scrollbar styling  
-
-📐 UI & UX Highlights
-- Smooth task animations for add, delete, edit, pin, and clear actions.
-- Animated theme toggle with neon/pastel transitions.
-- Empty-state illustration and motivational quote banners for better user engagement.
-- Minimalist, accessible design with keyboard navigation and screen reader support.
 
 ## 👤 Author
+
 **Sushant Shinde**  
 [![GitHub](https://img.shields.io/badge/GitHub-@sushantshinde7-181717?logo=github)](https://github.com/sushantshinde7)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-@sushantshinde7-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sushantshinde7/)
 
 ## 📄 License
+
 This project is licensed under the [MIT License](LICENSE).
 
-📬 Have suggestions? Open an issue or share feedback!
 ---
-⭐ If you like this project, consider giving it a star — it motivates me to keep improving!
 
-
+📬 Have suggestions? Open an issue or share feedback!
