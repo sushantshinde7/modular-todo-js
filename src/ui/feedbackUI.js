@@ -1,8 +1,16 @@
+import { hasUnsavedChanges } from "../tasks/taskStore.js";
+
 let toastTimeout;
 let quoteInterval;
 let quoteIndex = 0;
 
 export const showToast = (toast, msg, type = "") => {
+  // Never report success for a change that was not saved
+  if (hasUnsavedChanges()) {
+    msg = "Not saved: browser storage is full or blocked";
+    type = "error";
+  }
+
   toast.textContent = msg;
   toast.className = `toast show${type ? ` toast-${type}` : ""}`;
 

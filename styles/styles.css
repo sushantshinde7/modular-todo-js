@@ -1291,6 +1291,9 @@ body.dark-mode #clearAllBtn:hover {
 .toast-complete { background-color: var(--toast-complete); }
 .toast-uncheck { background-color: var(--toast-uncheck); }
 
+.toast-err
+or,
+body.dark-mode .toast-error { background-color: var(--toast-delete-dark); }
 .toast:not(.toast-complete):not(.toast-uncheck) { color: #fff; }
 .toast-complete, .toast-uncheck { color: #000; }
 

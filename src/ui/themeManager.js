@@ -1,3 +1,5 @@
+import { readItem, writeItem } from "../utils/storage.js";
+
 export function initThemeManager({
   themeToggle,
   colorThemeBtn,
@@ -9,13 +11,13 @@ export function initThemeManager({
   getCurrentFilter,
 }) {
   let selectedLightColor =
-    localStorage.getItem("selectedLightColor") || "#f8c8dc";
+    readItem("selectedLightColor") || "#f8c8dc";
 
   let selectedDarkColor =
-    localStorage.getItem("selectedDarkColor") || "#9f5976";
+    readItem("selectedDarkColor") || "#9f5976";
 
   const applySavedTheme = () => {
-    if (localStorage.getItem("theme") === "dark") {
+    if (readItem("theme") === "dark") {
       document.body.classList.add("dark-mode");
     }
   };
@@ -52,7 +54,7 @@ export function initThemeManager({
   themeToggle.addEventListener("click", () => {
     const isDark = document.body.classList.toggle("dark-mode");
 
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    writeItem("theme", isDark ? "dark" : "light");
 
     updateFabColorsForMode();
     updateEmptyStateUI(getCurrentFilter(), getTasks);
@@ -81,10 +83,10 @@ export function initThemeManager({
 
       if (isDark) {
         selectedDarkColor = color;
-        localStorage.setItem("selectedDarkColor", color);
+        writeItem("selectedDarkColor", color);
       } else {
         selectedLightColor = color;
-        localStorage.setItem("selectedLightColor", color);
+        writeItem("selectedLightColor", color);
       }
 
       syncSelectedFabState();
