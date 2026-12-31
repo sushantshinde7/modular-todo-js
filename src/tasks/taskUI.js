@@ -3,33 +3,25 @@ import {
   startQuoteRotation,
   stopQuoteRotation,
 } from "../ui/feedbackUI.js";
+import { filterTasks, countTasks } from "./taskLogic.js";
 
 export function updateFilterCounts(getTasksFn) {
-  const tasks = getTasksFn();
+  const counts = countTasks(getTasksFn());
 
-  const allBtn = document.querySelector('button[data-filter="all"]');
-  const completedBtn = document.querySelector(
-    'button[data-filter="completed"]'
-  );
-  const pendingBtn = document.querySelector(
-    'button[data-filter="pending"]'
-  );
-  const pinnedBtn = document.querySelector(
-    'button[data-filter="pinned"]'
-  );
+  const labels = {
+    all: "All",
+    completed: "Completed",
+    pending: "Pending",
+    pinned: "Pinned",
+  };
 
-  if (!allBtn) return;
+  Object.entries(labels).forEach(([filter, label]) => {
+    const button = document.querySelector(`button[data-filter="${filter}"]`);
 
-  allBtn.innerHTML = `All <span class="task-count">${tasks.length}</span>`;
-  completedBtn.innerHTML = `Completed <span class="task-count">${tasks.filter(
-    (t) => t.completed
-  ).length}</span>`;
-  pendingBtn.innerHTML = `Pending <span class="task-count">${tasks.filter(
-    (t) => !t.completed
-  ).length}</span>`;
-  pinnedBtn.innerHTML = `Pinned <span class="task-count">${tasks.filter(
-    (t) => t.isPinned
-  ).length}</span>`;
+    if (button) {
+      button.innerHTML = `${label} <span class="task-count">${counts[filter]}</span>`;
+    }
+  });
 }
 
 export function renderTasks({
@@ -60,17 +52,7 @@ export function renderTasks({
 
   const newestId = allTasks[allTasks.length - 1]?.id;
 
-  let filteredTasks = [...allTasks];
-
-  if (currentFilter === "completed") {
-    filteredTasks = filteredTasks.filter((t) => t.completed);
-  } else if (currentFilter === "pending") {
-    filteredTasks = filteredTasks.filter((t) => !t.completed);
-  } else if (currentFilter === "pinned") {
-    filteredTasks = filteredTasks.filter((t) => t.isPinned);
-  }
-
-  filteredTasks.sort((a, b) => b.isPinned - a.isPinned);
+  const filteredTasks = filterTasks(allTasks, currentFilter);
 
   filteredTasks.forEach((task, sortedIndex) => {
     const li = document.createElement("li");

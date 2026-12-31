@@ -1,4 +1,5 @@
 import { getTasks, saveTasks, createId } from "./taskStore.js";
+import { toggleTask, updateText, removeTask } from "./taskLogic.js";
 import { renderTasks } from "./taskUI.js";
 import { showToast } from "../ui/feedbackUI.js";
 
@@ -35,11 +36,9 @@ export function addTask({ taskInput, addBtn, toast, renderContext }) {
 }
 
 export function toggleComplete({ id, taskList, toast, renderContext }) {
-  const tasks = getTasks();
+  const tasks = toggleTask(getTasks(), id, "completed");
   const task = tasks.find((t) => t.id === id);
   if (!task) return;
-
-  task.completed = !task.completed;
 
   saveTasks(tasks);
 
@@ -71,11 +70,9 @@ export function togglePin({ id, taskList, toast, renderContext }) {
     ])
   );
 
-  const tasks = getTasks();
+  const tasks = toggleTask(getTasks(), id, "isPinned");
   const task = tasks.find((t) => t.id === id);
   if (!task) return;
-
-  task.isPinned = !task.isPinned;
 
   saveTasks(tasks);
 
@@ -122,7 +119,7 @@ export function togglePin({ id, taskList, toast, renderContext }) {
 
 export function deleteTask({ id, taskList, toast, renderContext }) {
   const tasks = getTasks();
-  const remaining = tasks.filter((t) => t.id !== id);
+  const remaining = removeTask(tasks, id);
 
   // Already deleted (for example, a double-click): do nothing
   if (remaining.length === tasks.length) return;
@@ -170,9 +167,7 @@ export function editTask({ id, oldText, taskList, toast, renderContext }) {
       return;
     }
 
-    task.text = newText;
-
-    saveTasks(tasks);
+    saveTasks(updateText(tasks, id, newText));
 
     rerender({ mode: "edit", editId: id });
 

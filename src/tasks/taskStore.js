@@ -1,4 +1,5 @@
 import { readItem, writeItem } from "../utils/storage.js";
+import { cleanTasks } from "./taskLogic.js";
 
 const TASKS_KEY = "tasks";
 const BACKUP_KEY = "tasks_backup";
@@ -18,16 +19,6 @@ export const saveTasks = (tasks) => {
   unsavedTasks = saved ? null : copy(tasks);
 };
 
-const isTask = (item) =>
-  typeof item?.text === "string" && item.text.trim() !== "";
-
-const repair = (task) => ({
-  ...task,
-  id: typeof task.id === "string" && task.id ? task.id : createId(),
-  completed: task.completed === true,
-  isPinned: task.isPinned === true,
-});
-
 const parse = (raw) => {
   try {
     return JSON.parse(raw);
@@ -44,7 +35,7 @@ export const getTasks = () => {
 
   const data = parse(raw);
   const items = Array.isArray(data) ? data : [];
-  const tasks = items.filter(isTask).map(repair);
+  const tasks = cleanTasks(items, createId);
 
   // Something is unreadable: keep a copy of the original before replacing it
   if (!Array.isArray(data) || tasks.length !== items.length) {

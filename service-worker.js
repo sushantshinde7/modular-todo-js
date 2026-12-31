@@ -1,4 +1,4 @@
-const CACHE_NAME = "todo-app-v9";
+const CACHE_NAME = "todo-app-v10";
 
 const APP_SHELL = [
   "./",
@@ -14,6 +14,7 @@ const APP_SHELL = [
 
   "./src/utils/storage.js",
 
+  "./src/tasks/taskLogic.js",
   "./src/tasks/taskStore.js",
   "./src/tasks/taskManager.js",
   "./src/tasks/taskUI.js",
