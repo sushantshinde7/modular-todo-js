@@ -25,6 +25,37 @@ export function updateFilterCounts(getTasksFn) {
   });
 }
 
+const CONTROLS = ["checkbox", "pin-btn", "edit-btn", "delete-btn"];
+
+// Which list control has keyboard focus, so it survives a redraw
+function getFocusedControl(taskList) {
+  const el = document.activeElement;
+  const li = el?.closest("li");
+  if (!li || !taskList.contains(li)) return null;
+
+  const control = CONTROLS.find(
+    (name) => el.type === name || el.classList.contains(name)
+  );
+  if (!control) return null;
+
+  return { control, id: li.dataset.id, index: [...taskList.children].indexOf(li) };
+}
+
+function restoreFocus(taskList, focused) {
+  if (!focused) return;
+
+  // Same task if it is still shown, otherwise the row now in its place
+  const rows = [...taskList.children];
+  const li =
+    rows.find((row) => row.dataset.id === focused.id) ??
+    rows[Math.min(focused.index, rows.length - 1)];
+
+  const selector =
+    focused.control === "checkbox" ? "input[type=checkbox]" : `.${focused.control}`;
+
+  (li?.querySelector(selector) ?? document.getElementById("taskInput")).focus();
+}
+
 export function renderTasks({
   mode = "",
   editId = null,
@@ -41,6 +72,8 @@ export function renderTasks({
   editTask,
   deleteTask,
 }) {
+  const focused = getFocusedControl(taskList);
+
   taskList.innerHTML = "";
 
   const allTasks = getTasksFn();
@@ -76,12 +109,14 @@ export function renderTasks({
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = task.completed;
+    checkbox.setAttribute("aria-label", `Completed: ${task.text}`);
     checkbox.addEventListener("change", () =>
       toggleComplete(task.id)
     );
     li.appendChild(checkbox);
 
     const span = document.createElement("span");
+    span.className = "task-text";
     span.textContent = task.text;
 
     if (task.completed) {
@@ -157,6 +192,8 @@ export function renderTasks({
   updateFilterCounts(getTasksFn);
 
   renderIcons(taskList);
+
+  restoreFocus(taskList, focused);
 
   if (mode === "edit" && editId) {
     const editedLi = [...taskList.children].find(

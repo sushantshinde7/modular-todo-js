@@ -46,8 +46,8 @@
   --color-input-text: #333;
   --color-input-border: #a0c4ff;
   --color-input-border-focus: #90caf9;
-  --color-input-placeholder: #b0bec5;
-  --color-input-placeholder-dark: #888;
+  --color-input-placeholder: #546e7a;
+  --color-input-placeholder-dark: #a0a0a0;
   --color-input-bg-dark: #1e1e1e;
   --color-input-text-dark: #f0f0f0;
 
@@ -89,23 +89,23 @@
   --toast-transform: translateX(-50%) translateY(0);
 
   /*🔔 TOAST TYPES (LIGHT)*/
-  --toast-add: #38a169;
-  --toast-delete: #fc2f2f;
-  --toast-edit: #3b82f6;
+  --toast-add: #276749;
+  --toast-delete: #c62828;
+  --toast-edit: #1d4ed8;
   --toast-clear: #6c757d;
-  --toast-pin: #f57c00;
-  --toast-unpin: #e76f51;
+  --toast-pin: #a94700;
+  --toast-unpin: #ad3d24;
   --toast-complete: #6cbf84;
   --toast-uncheck: #ffb84d;
 
   /*🌑 TOAST TYPES (DARK)*/
-  --toast-add-dark: #2e7d32;
+  --toast-add-dark: #276749;
   --toast-delete-dark: #c62828;
   --toast-edit-dark: #1565c0;
   --toast-clear-dark: #495057;
-  --toast-pin-dark: #ef6c00;
-  --toast-unpin-dark: #d84315;
-  --toast-complete-dark: #388e3c;
+  --toast-pin-dark: #a94700;
+  --toast-unpin-dark: #bf360c;
+  --toast-complete-dark: #2e7d32;
   --toast-uncheck-dark: #ff9800;
 }
 
@@ -138,7 +138,7 @@
 /* === Offline Banner === */
 .offline-banner {
   position: relative;
-  background-color: var(---banner-bg-light);
+  background-color: var(--banner-bg-light);
   color: var(--banner-text-light);
   padding: 1rem 1rem 0.6rem 1rem;
   margin: 0.8rem auto 0.5rem auto;
@@ -170,7 +170,9 @@
   border: 1px solid var(--banner-text-light);
   border-radius: 50%;
   background-color: #fffdf5;
-  color: var(--color-banner-text);
+  color: var(--banner-text-light);
+  padding: 0;
+  font-family: inherit;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
@@ -182,7 +184,7 @@
 
 /* 🌙 Dark Mode Banner */
 body.dark-mode .offline-banner {
-  background-color: var(---banner-bg-dark);
+  background-color: var(--banner-bg-dark);
   color: var(--banner-text-dark);
   border-color: var(--banner-border-dark);
   box-shadow: 0 2px 6px rgba(255, 255, 100, 0.2);
@@ -210,6 +212,7 @@ body {
   color: var(--color-text-light);
 
   min-height: 100vh;
+  min-height: 100dvh; /* accounts for mobile browser bars */
 
   display: flex;
   justify-content: center;
@@ -236,7 +239,9 @@ body.dark-mode {
   max-width: 1700px;
 
   min-height: 100vh;
+  min-height: 100dvh;
   height: 100vh;
+  height: 100dvh;
 
   /* slightly tighter overall shell */
   padding: 12px 20px 8px;
@@ -1293,8 +1298,7 @@ body.dark-mode #clearAllBtn:hover {
 .toast-complete { background-color: var(--toast-complete); }
 .toast-uncheck { background-color: var(--toast-uncheck); }
 
-.toast-err
-or,
+.toast-error,
 body.dark-mode .toast-error { background-color: var(--toast-delete-dark); }
 .toast:not(.toast-complete):not(.toast-uncheck) { color: #fff; }
 .toast-complete, .toast-uncheck { color: #000; }
@@ -1509,4 +1513,56 @@ body.dark-mode .app-footer a svg { color: #aaa; }
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ================
+   📱 SMALL SCREENS AND LONG TEXT
+   ================ */
+#taskList li { min-width: 0; }
+.task-text { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+#taskList .edit-input { flex: 1; min-width: 0; }
+.task-filters button { min-width: 0; }
+
+/* Gradient strike-through on every line of a wrapped task */
+.completed::after {
+  top: 0;
+  height: 100%;
+  border-radius: 0;
+  transform: scaleX(0);
+  -webkit-mask: repeating-linear-gradient(transparent 0 0.75em, #000 0.75em calc(0.75em + 2px), transparent calc(0.75em + 2px) 1.4em);
+  mask: repeating-linear-gradient(transparent 0 0.75em, #000 0.75em calc(0.75em + 2px), transparent calc(0.75em + 2px) 1.4em);
+}
+.completed.active::after { transform: scaleX(1); }
+
+@media (max-width: 360px) {
+  .task-filters button { font-size: 12px; padding: 2px; gap: 2px; }
+}
+
+/* ================
+   ♿ KEYBOARD AND CONTRAST
+   ================ */
+.fab-color { padding: 0; }
+.color-fab { visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
+.color-theme-wrapper.active .color-fab { visibility: visible; }
+
+.app-header h1::after { color: #3d3d3d; opacity: 1; }
+body.dark-mode .app-header h1::after,
+body.dark-mode .app-footer,
+body.dark-mode .app-footer a svg,
+body.dark-mode .few-tasks-banner,
+body.dark-mode .empty-state p { color: #fff; }
+.app-footer, .few-tasks-banner, .empty-state p { color: #3d3d3d; }
+.empty-state .keyword { color: #1b5e20; }
+body.dark-mode .empty-state .keyword { color: #fff; font-weight: 700; }
+#taskList button.pin-btn.pinned { color: #a94700; }
+body.dark-mode #taskList button.pin-btn.pinned { color: #ffa040; }
+body.dark-mode .toast.toast-uncheck { color: #000; }
+
+/* ================
+   🚫 REDUCED MOTION (extra rules)
+   ================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* The add animation starts invisible, so show the task directly */
+  .task-item.add-animate { opacity: 1; transform: none; }
 }

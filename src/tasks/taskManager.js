@@ -148,6 +148,9 @@ export function editTask({ id, oldText, taskList, toast, renderContext }) {
 
   input.focus();
 
+  // Return focus to the Edit button only when finishing by keyboard
+  let fromKeyboard = false;
+
   input.addEventListener("blur", () => {
     const newText = input.value.trim();
     const tasks = getTasks();
@@ -156,7 +159,12 @@ export function editTask({ id, oldText, taskList, toast, renderContext }) {
     // Render on the next tick: blur can fire while the list is being
     // redrawn, and drawing inside a draw duplicates rows
     const rerender = (extra) =>
-      setTimeout(() => renderTasks({ ...renderContext, ...extra }), 0);
+      setTimeout(() => {
+        renderTasks({ ...renderContext, ...extra });
+        if (fromKeyboard) {
+          findRow(taskList, id)?.querySelector(".edit-btn").focus();
+        }
+      }, 0);
 
     // The task was deleted while it was being edited
     if (!task) return;
@@ -175,7 +183,10 @@ export function editTask({ id, oldText, taskList, toast, renderContext }) {
   });
 
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") input.blur();
+    if (e.key === "Enter") {
+      fromKeyboard = true;
+      input.blur();
+    }
   });
 }
 

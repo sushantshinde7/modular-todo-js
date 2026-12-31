@@ -29,6 +29,8 @@ export const startQuoteRotation = (
 
   quoteText.textContent = motivationalQuotes[quoteIndex];
 
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   quoteInterval = setInterval(() => {
     quoteText.classList.add("fade-out");
 

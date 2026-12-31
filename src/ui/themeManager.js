@@ -42,7 +42,13 @@ export function initThemeManager({
         ? fab.dataset.dark
         : fab.dataset.color;
 
-      fab.classList.toggle("selected", fabColor === activeColor);
+      const selected = fabColor === activeColor;
+      fab.classList.toggle("selected", selected);
+      fab.setAttribute("aria-pressed", String(selected));
+      fab.setAttribute(
+        "aria-label",
+        isDark ? fab.dataset.nameDark : fab.dataset.nameLight
+      );
     });
   };
 
@@ -60,15 +66,24 @@ export function initThemeManager({
     updateEmptyStateUI(getCurrentFilter(), getTasks);
   });
 
+  const setPaletteOpen = (open) => {
+    colorWrapper.classList.toggle("active", open);
+    colorThemeBtn.setAttribute("aria-expanded", String(open));
+  };
+
   colorThemeBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    colorWrapper.classList.toggle("active");
+    setPaletteOpen(!colorWrapper.classList.contains("active"));
+  });
+
+  colorWrapper.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    setPaletteOpen(false);
+    colorThemeBtn.focus();
   });
 
   document.addEventListener("click", (e) => {
-    if (!colorWrapper.contains(e.target)) {
-      colorWrapper.classList.remove("active");
-    }
+    if (!colorWrapper.contains(e.target)) setPaletteOpen(false);
   });
 
   fabColors.forEach((c) => {
@@ -90,7 +105,9 @@ export function initThemeManager({
       }
 
       syncSelectedFabState();
-      colorWrapper.classList.remove("active");
+      // Keep keyboard focus visible before the swatches are hidden
+      if (document.activeElement === c) colorThemeBtn.focus();
+      setPaletteOpen(false);
     });
   });
 

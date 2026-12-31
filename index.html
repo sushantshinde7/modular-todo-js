@@ -48,6 +48,7 @@
               id="colorThemeBtn"
               type="button"
               aria-label="Select color theme"
+              aria-expanded="false"
             >
               <!-- Palette Icon -->
               <svg
@@ -70,34 +71,38 @@
 
             <!-- Expandable FAB colors -->
             <div class="color-fab">
-              <div
+              <button
+                type="button"
                 class="fab-color"
                 data-color="#f8c8dc"
                 data-dark="#2e2a4a"
                 data-name-light="Soft Pink"
                 data-name-dark="Deep Purple"
-              ></div>
-              <div
+              ></button>
+              <button
+                type="button"
                 class="fab-color"
                 data-color="#b3e5fc"
                 data-dark="#1e3a5f"
                 data-name-light="Sky Blue"
                 data-name-dark="Midnight Blue"
-              ></div>
-              <div
+              ></button>
+              <button
+                type="button"
                 class="fab-color"
                 data-color="#c8e6c9"
                 data-dark="#224b35"
                 data-name-light="Mint Green"
                 data-name-dark="Forest Green"
-              ></div>
-              <div
+              ></button>
+              <button
+                type="button"
                 class="fab-color"
                 data-color="#fff9c4"
                 data-dark="#5a3d2b"
                 data-name-light="Light Yellow"
                 data-name-dark="Earth Brown"
-              ></div>
+              ></button>
             </div>
           </div>
 
@@ -154,13 +159,12 @@
         aria-live="polite"
       >
         ⚠️ You’re offline. Changes will be saved locally.
-        <span
+        <button
+          type="button"
           class="close-banner"
           title="Dismiss offline notice"
           aria-label="Dismiss offline notice"
-          tabindex="0"
-          >&times;</span
-        >
+        >&times;</button>
       </div>
 
       <hr class="section-divider" />
@@ -180,10 +184,10 @@
       <!-- 🧾 Task Section -->
       <section class="task-section">
         <div class="task-filters" id="taskFilters">
-          <button data-filter="all" class="active">All</button>
-          <button data-filter="completed">Completed</button>
-          <button data-filter="pending">Pending</button>
-          <button data-filter="pinned">Pinned</button>
+          <button data-filter="all" class="active" aria-pressed="true">All</button>
+          <button data-filter="completed" aria-pressed="false">Completed</button>
+          <button data-filter="pending" aria-pressed="false">Pending</button>
+          <button data-filter="pinned" aria-pressed="false">Pinned</button>
         </div>
         <!-- Empty state -->
         <div id="emptyState" class="empty-state">
